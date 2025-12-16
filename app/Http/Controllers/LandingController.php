@@ -78,6 +78,19 @@ class LandingController extends Controller
             ->latest('tanggal_publikasi')
             ->paginate(12);
 
-        return view('landing.index', compact('beritas', 'hashtag'));
+        $totalBerita = Berita::published()->count();
+        $beritaTerbaru = Berita::published()
+            ->with('user')
+            ->latest('tanggal_publikasi')
+            ->take(3)
+            ->get();
+    
+        $kategoris = Berita::published()
+            ->select('kategori')
+            ->distinct()
+            ->whereNotNull('kategori')
+            ->orderBy('kategori')
+            ->pluck('kategori');
+        return view('landing.index', compact('beritas', 'hashtag', 'totalBerita', 'beritaTerbaru', 'kategoris'));
     }
 }

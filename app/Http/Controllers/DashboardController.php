@@ -49,7 +49,7 @@ class DashboardController extends Controller
             ->take(5)
             ->get();
 
-        return view('dashboard/berita.index', compact(
+        return view('dashboard', compact(
             'totalBerita',
             'beritaPublished',
             'beritaPending',
