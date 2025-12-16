@@ -320,4 +320,4 @@ MIT License
 
 Developed for Practical Test - Web Application Developer Position
 
-Note: Pastikan semua dependencies terinstall dengan benar dan database configuration sudah sesuai sebelum menjalankan aplikasi.
+Note: Pastikan semua dependencies terinstall dengan benar dan database configuration sudah sesuai sebelum menjalankan aplikasi.# Portal-Berita
